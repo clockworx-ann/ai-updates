@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Updates | ClockworX</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root{
+    --navy:#1A2A4A;
+    --navy-2:#22345C;
+    --teal:#00A6A0;
+    --white:#FFFFFF;
+    --slate:#374151;
+    --grey:#6B7280;
+    --panel:#F5F8FA;
+    --border:#E5E7EB;
+    --amber:#F59E0B;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    font-family:'Open Sans', Arial, sans-serif;
+    color:var(--slate);
+    background:var(--white);
+    overflow:hidden;
+  }
+  ::selection{ background:var(--teal); color:#fff; }
+
+  /* ---------- layout scaffold ---------- */
+  .deck{
+    height:100vh;
+    width:100%;
+    position:relative;
+    overflow:hidden;
+  }
+  .slide{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    padding:5.5vh 6vw 7vh;
+    opacity:0;
+    pointer-events:none;
+    transform:translateX(24px);
+    transition:opacity .35s ease, transform .35s ease;
+    overflow-y:auto;
+  }
+  .slide.active{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateX(0);
+  }
+  .slide.dark{ background:var(--navy); color:#fff; }
+  .slide.light{ background:var(--white); }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--teal);
+    margin:0 0 10px;
+  }
+  h1.slide-title{
+    font-size:clamp(26px,3.6vw,42px);
+    font-weight:800;
+    margin:0 0 6px;
+    line-height:1.15;
+  }
+  .slide.dark h1.slide-title{ color:#fff; }
+  .slide.light h1.slide-title{ color:var(--navy); }
+  .slide-sub{
+    font-size:clamp(14px,1.4vw,17px);
+    color:var(--grey);
+    margin:0 0 1.6rem;
+    max-width:60ch;
+  }
+  .slide.dark .slide-sub{ color:#B9C4D9; }
+  .slide-body{ flex:1; display:flex; flex-direction:column; justify-content:center; min-height:0; }
+
+  /* ---------- nav dots ---------- */
+  .navdots{
+    position:fixed;
+    right:20px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:50;
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+  }
+  .navdots button{
+    width:9px;height:9px;border-radius:50%;
+    border:1.5px solid var(--navy);
+    background:transparent;
+    cursor:pointer;
+    padding:0;
+    transition:all .25s ease;
+  }
+  .navdots button.active{ background:var(--teal); border-color:var(--teal); transform:scale(1.4); }
+  .navdots button:hover{ border-color:var(--teal); }
+
+  /* ---------- progress bar ---------- */
+  .progress{
+    position:fixed; top:0; left:0; height:4px; background:var(--teal);
+    width:0%; z-index:60; transition:width .3s ease;
+  }
+
+  /* ---------- prev/next arrows ---------- */
+  .navarrow{
+    position:fixed; bottom:14px; z-index:55;
+    width:42px; height:42px; border-radius:50%;
+    border:1.5px solid var(--border); background:#fff; color:var(--navy);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:all .2s ease; box-shadow:0 2px 8px rgba(26,42,74,.08);
+  }
+  .navarrow:hover{ background:var(--navy); color:#fff; border-color:var(--navy); }
+  .navarrow:disabled{ opacity:.3; cursor:default; pointer-events:none; }
+  #prevBtn{ right:82px; }
+  #nextBtn{ right:28px; }
+  .slidecount{
+    position:fixed; top:14px; left:6vw; z-index:55;
+    font-size:13.5px; color:var(--grey); font-weight:600; letter-spacing:.5px;
+    background:rgba(255,255,255,.85); padding:2px 8px; border-radius:10px;
+  }
+  .slidecount.on-dark{ color:#dfe6f2; background:rgba(255,255,255,.12); }
+
+  /* ---------- badges ---------- */
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:6px 14px; border-radius:20px;
+    font-size:12.5px; font-weight:700; letter-spacing:1px;
+    color:#fff; text-transform:uppercase;
+    position:absolute; top:5.5vh; right:6vw;
+  }
+  .badge.completed{ background:var(--teal); }
+  .badge.in-progress{ background:var(--amber); }
+
+  /* ---------- generic card ---------- */
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:1.4rem;
+  }
+  .icon-circle{
+    width:48px;height:48px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--navy); color:#fff; flex-shrink:0;
+  }
+  .icon-circle.teal{ background:var(--teal); }
+  .icon-circle svg{ width:22px; height:22px; }
+
+  /* =============== SLIDE 1: TITLE =============== */
+  #slide-1{ justify-content:center; background:var(--panel) !important; }
+  #slide-1 .hero-circle{ background:#E4E9F3; }
+  .hero-circle{
+    position:absolute; border-radius:50%; background:var(--navy-2);
+    pointer-events:none;
+  }
+  .brandrow{ margin-bottom:2.4rem; }
+  .brandrow img{ height:44px; width:auto; object-fit:contain; }
+  #slide-1 h1{ font-size:clamp(34px,5.6vw,62px); font-weight:800; margin:0 0 14px; max-width:16ch; color:var(--navy); }
+  #slide-1 .lead{ font-size:clamp(16px,2vw,22px); color:var(--slate); margin:0; max-width:44ch; }
+  .rule{ width:56px; height:3px; background:var(--teal); margin:1.4rem 0 0; border:none; }
+
+  /* =============== SLIDE 2: AGENDA =============== */
+  .agenda-row{
+    display:flex; align-items:center; gap:1.1rem;
+    padding:.85rem 0; border-bottom:1px solid var(--border);
+    cursor:pointer; transition:padding-left .2s ease, background .2s ease;
+    border-radius:8px;
+  }
+  .agenda-row:hover{ padding-left:10px; background:var(--panel); }
+  .agenda-row:last-child{ border-bottom:none; }
+  .agenda-num{ font-weight:800; color:var(--border); font-size:16.5px; width:26px; }
+  .agenda-txt h3{ margin:0 0 3px; font-size:17.5px; color:var(--navy); }
+  .agenda-txt p{ margin:0; font-size:13.5px; color:var(--grey); }
+  .agenda-arrow{ margin-left:auto; color:var(--teal); opacity:0; transition:opacity .2s; }
+  .agenda-row:hover .agenda-arrow{ opacity:1; }
+
+  /* =============== SLIDE 3: WHY THIS MATTERS =============== */
+  .why-lead{ font-size:16px; margin-bottom:1.5rem; max-width:90ch; }
+  .step-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+  .step-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:1.2rem; cursor:pointer; position:relative; transition:transform .2s ease, box-shadow .2s ease;
+    text-align:center;
+  }
+  .step-card:hover{ transform:translateY(-4px); box-shadow:0 10px 24px rgba(26,42,74,.1); }
+  .step-num{ position:absolute; top:12px; right:16px; color:var(--teal); font-weight:800; font-size:15.5px; }
+  .step-card h3{ font-size:16px; color:var(--navy); margin:.8rem 0 .5rem; }
+  .step-card p{ font-size:13px; color:var(--slate); margin:0; }
+  .step-detail{
+    max-height:0; overflow:hidden; transition:max-height .3s ease, margin-top .3s ease;
+    font-size:12.5px; color:var(--teal); font-weight:600; margin-top:0;
+  }
+  .step-card.open .step-detail{ max-height:60px; margin-top:.6rem; }
+
+  /* =============== SLIDE 4: DASHBOARD =============== */
+  .filter-row{ display:flex; gap:.6rem; margin-bottom:1.2rem; }
+  .filter-btn{
+    border:1px solid var(--border); background:#fff; color:var(--slate);
+    padding:7px 16px; border-radius:20px; font-size:14px; font-weight:600; cursor:pointer;
+    font-family:inherit; transition:all .2s ease;
+  }
+  .filter-btn.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+  .proj-row{
+    display:flex; align-items:center; gap:1rem; padding:0.75rem 1.1rem;
+    border:1px solid var(--border); border-radius:10px; margin-bottom:.55rem;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .proj-row h4{ margin:0 0 2px; font-size:15.5px; color:var(--navy); }
+  .proj-row p{ margin:0; font-size:12.5px; color:var(--grey); }
+  .proj-row .status{ margin-left:auto; }
+  .status-pill{ padding:5px 13px; border-radius:16px; font-size:11px; font-weight:700; letter-spacing:.6px; color:#fff; text-transform:uppercase; }
+  .status-pill.completed{ background:var(--teal); }
+  .status-pill.in-progress{ background:var(--amber); }
+  .status-pill.not-started{ background:var(--grey); }
+  .proj-row.hide{ opacity:0; transform:scale(.96); height:0; padding:0; margin:0; border:none; overflow:hidden; }
+
+  /* =============== SLIDE 5: INBOX =============== */
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:1.3rem; }
+  .inbox-card{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:1.3rem; }
+  .inbox-head{ display:flex; gap:1rem; align-items:center; margin-bottom:.9rem; }
+  .inbox-head h3{ margin:0; font-size:16.5px; color:var(--navy); }
+  .inbox-head span{ font-size:12px; color:var(--teal); }
+  .inbox-card ul{ margin:0; padding-left:1.1rem; }
+  .inbox-card li{ font-size:13.5px; margin-bottom:.55rem; color:var(--slate); }
+  .toggle-more{
+    background:none; border:1px dashed var(--teal); color:var(--teal); font-family:inherit;
+    padding:6px 12px; border-radius:16px; font-size:12px; font-weight:700; cursor:pointer; margin-top:.3rem;
+  }
+  .more-detail{ max-height:0; overflow:hidden; transition:max-height .3s ease; font-size:13px; color:var(--grey); font-style:italic; }
+  .more-detail.open{ max-height:80px; margin-top:.5rem; }
+
+  /* =============== SLIDE 6: BALANCE SHEET =============== */
+  .bst-grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:1.4rem; align-items:stretch; }
+  .step-flow{ display:flex; flex-direction:column; gap:.4rem; }
+  .flow-step{
+    display:flex; align-items:center; gap:1rem; padding:.65rem .9rem; border-radius:10px;
+    border:1px solid transparent; transition:all .25s ease;
+  }
+  .flow-step.active{ background:var(--panel); border-color:var(--border); }
+  .flow-num{
+    width:28px;height:28px;border-radius:50%; background:var(--border); color:var(--navy);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; flex-shrink:0;
+    transition:all .25s ease;
+  }
+  .flow-step.active .flow-num{ background:var(--navy); color:#fff; }
+  .flow-step p{ margin:0; font-size:14px; }
+  .flow-controls{ display:flex; gap:.6rem; margin-top:.9rem; }
+  .flow-controls button{
+    background:var(--navy); color:#fff; border:none; padding:8px 16px; border-radius:8px;
+    font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;
+  }
+  .flow-controls button:disabled{ opacity:.35; cursor:default; }
+  .side-panel{ background:var(--navy); border-radius:var(--radius); padding:1.3rem; color:#fff; }
+  .side-panel h3{ margin:.5rem 0 .7rem; font-size:16.5px; }
+  .side-panel p{ font-size:13.5px; color:#D7DEE8; line-height:1.5; }
+  .side-panel ul{ padding-left:1.1rem; margin:.5rem 0 0; }
+  .side-panel li{ font-size:12.5px; color:#D7DEE8; margin-bottom:.5rem; }
+
+  /* =============== SLIDE 7: TRELLO =============== */
+  .kanban{ display:grid; grid-template-columns:repeat(5,1fr); gap:.8rem; flex:1; min-height:0; }
+  .lane{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:.8rem; display:flex; flex-direction:column; gap:.55rem; min-height:0; }
+  .lane h4{ margin:0 0 .2rem; font-size:11.5px; letter-spacing:.6px; color:var(--grey); text-transform:uppercase; }
+  .lane.dragover{ background:#E9F7F6; border-color:var(--teal); }
+  .kcard{
+    background:#fff; border:1px solid var(--border); border-radius:8px; padding:.6rem;
+    cursor:grab; box-shadow:0 1px 2px rgba(0,0,0,.04);
+  }
+  .kcard:active{ cursor:grabbing; }
+  .kcard .bar{ height:6px; border-radius:3px; background:#C9D2E0; width:70%; margin-bottom:6px; }
+  .kcard .bar2{ height:5px; border-radius:3px; background:var(--border); width:45%; }
+  .kcard.done .bar{ background:var(--teal); }
+  .kanban-hint{ font-size:12.5px; color:var(--grey); margin-top:.7rem; font-style:italic; }
+
+  /* =============== SLIDE 8: XBERT CURRENT =============== */
+  .flip-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem; }
+  .flip-outer{ perspective:1200px; height:172px; }
+  .flip-inner{
+    position:relative; width:100%; height:100%; text-align:left;
+    transition:transform .5s; transform-style:preserve-3d; cursor:pointer;
+  }
+  .flip-outer.flipped .flip-inner{ transform:rotateY(180deg); }
+  .flip-face{
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:12px;
+    border:1px solid var(--border); padding:.9rem; display:flex; flex-direction:column;
+  }
+  .flip-front{ background:var(--panel); }
+  .flip-back{ background:var(--navy); color:#fff; transform:rotateY(180deg); justify-content:center; }
+  .flip-front h4{ margin:.45rem 0 .3rem; font-size:16px; color:var(--navy); }
+  .flip-front p{ margin:0; font-size:13px; color:var(--slate); }
+  .flip-back p{ margin:0; font-size:13.5px; color:#D7DEE8; }
+  .flip-back span{ font-size:12.5px; color:var(--teal); font-weight:700; text-transform:uppercase; letter-spacing:.6px; }
+
+  /* =============== SLIDE 9: WHATS NEXT =============== */
+  .step-flow.static-flow .flow-step{ background:var(--panel); border-color:var(--border); }
+  .step-flow.static-flow .flow-num{ background:var(--navy); color:#fff; }
+
+  /* =============== ON THE RADAR =============== */
+  .radar-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; }
+  .radar-card{
+    background:#fff; border:1.5px solid var(--border); border-radius:var(--radius);
+    padding:1.3rem; position:relative;
+  }
+  .radar-card .status-pill{ position:absolute; top:1.2rem; right:1.2rem; }
+  .radar-card h3{ margin:.8rem 0 .5rem; font-size:17px; color:var(--navy); }
+  .radar-card p{ margin:0; font-size:14px; color:var(--slate); line-height:1.5; }
+
+  .next-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.3rem; }
+  .next-card{ background:#fff; border:1.5px solid var(--border); border-radius:var(--radius); padding:1.3rem; }
+  .next-card h3{ margin:.7rem 0 .7rem; font-size:17.5px; color:var(--navy); }
+  .next-card ul{ padding-left:1.1rem; margin:0 0 1.1rem; }
+  .next-card li{ font-size:13.5px; margin-bottom:.55rem; color:var(--slate); }
+  .prog-label{ display:flex; justify-content:space-between; font-size:12px; color:var(--grey); margin-bottom:5px; }
+  .prog-track{ height:8px; border-radius:4px; background:var(--border); overflow:hidden; }
+  .prog-fill{ height:100%; background:var(--teal); width:0%; border-radius:4px; transition:width 1.1s ease; }
+
+  /* =============== SLIDE 10: IMPACT =============== */
+  .stat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2rem; }
+  .stat-card{ background:var(--navy-2); border-radius:var(--radius); padding:1.6rem 1rem; text-align:center; }
+  .stat-num{ font-size:44px; font-weight:800; color:var(--teal); margin-bottom:.5rem; }
+  .stat-card p{ font-size:13px; color:#D7DEE8; margin:0; }
+  .impact-quote{ font-size:16.5px; font-style:italic; color:#B9C4D9; text-align:center; max-width:70ch; margin:0 auto; }
+
+  /* =============== SLIDE 11: ROADMAP =============== */
+  .timeline{ position:relative; display:flex; justify-content:space-between; margin:2.6rem 0 0; }
+  .timeline::before{
+    content:''; position:absolute; top:9px; left:0; right:0; height:2px; background:var(--border);
+  }
+  .tnode{ position:relative; flex:1; display:flex; justify-content:center; cursor:pointer; }
+  .tdot{ width:18px; height:18px; border-radius:50%; background:#fff; border:3px solid var(--border); z-index:2; transition:all .2s ease; }
+  .tnode.active .tdot{ background:var(--teal); border-color:var(--teal); transform:scale(1.2); }
+  .tlabel{ position:absolute; top:26px; font-size:12.5px; font-weight:700; color:var(--grey); white-space:nowrap; text-transform:uppercase; letter-spacing:.5px; }
+  .tnode.active .tlabel{ color:var(--teal); }
+  .roadmap-detail{
+    margin-top:3rem; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:1.4rem; display:flex; gap:1.1rem; align-items:flex-start; min-height:100px;
+  }
+  .roadmap-detail h3{ margin:0 0 .4rem; color:var(--navy); font-size:18.5px; }
+  .roadmap-detail p{ margin:0; font-size:14px; color:var(--slate); }
+
+  /* =============== SLIDE 12: CLOSING =============== */
+  #slide-14{ justify-content:center; }
+  .cta-btn{
+    display:inline-flex; align-items:center; gap:8px; background:var(--teal); color:#fff;
+    text-decoration:none; padding:12px 22px; border-radius:8px; font-weight:700; font-size:15.5px;
+    margin-top:1.1rem; transition:transform .2s ease, background .2s ease; width:fit-content;
+  }
+  .cta-btn:hover{ background:#00908B; transform:translateY(-2px); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .step-grid, .flip-grid{ grid-template-columns:repeat(2,1fr); }
+    .two-col, .bst-grid, .next-grid, .kanban, .radar-grid{ grid-template-columns:1fr; }
+    .stat-grid{ grid-template-columns:repeat(2,1fr); }
+    .navdots{ display:none; }
+    .timeline{ display:none; }
+    .slide{ overflow-y:auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<nav class="navdots" id="navdots" aria-label="Slide navigation"></nav>
+<button class="navarrow" id="prevBtn" aria-label="Previous slide">&#8592;</button>
+<button class="navarrow" id="nextBtn" aria-label="Next slide">&#8594;</button>
+<div class="slidecount" id="slidecount"></div>
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1 : TITLE -->
+  <section class="slide light" id="slide-1" data-title="Title">
+    <div class="hero-circle" id="circA" style="width:340px;height:340px; top:-90px; right:-60px;"></div>
+    <div class="hero-circle" id="circB" style="width:220px;height:220px; bottom:-60px; right:220px;"></div>
+    <div class="brandrow">
+      <img src="https://www.clockworx.nz/wp-assets/uploads/2019/06/ClockworX-Primary-Logo.png" alt="ClockworX logo">
+    </div>
+    <h1>AI Updates</h1>
+    <p class="lead">What we've built, what's live, and what's next.</p>
+    <hr class="rule">
+  </section>
+
+  <!-- SLIDE 2 : AGENDA -->
+  <section class="slide light" id="slide-2" data-title="Agenda">
+    <p class="eyebrow">Agenda</p>
+    <h1 class="slide-title">Six things to cover</h1>
+    <div class="slide-body" id="agendaList"></div>
+  </section>
+
+  <!-- SLIDE 3 : WHY THIS MATTERS -->
+  <section class="slide light" id="slide-3" data-title="Why this matters">
+    <p class="eyebrow">Why this matters</p>
+    <h1 class="slide-title">The dependency behind everything on this list</h1>
+    <p class="why-lead"><strong style="color:var(--navy)">Processes must be standardised before we can roll out QA.</strong> AI is how we standardise, document and monitor faster, so QA has something solid to sit on top of.</p>
+    <div class="step-grid" id="stepGrid"></div>
+  </section>
+
+  <!-- SLIDE 4 : DASHBOARD -->
+  <section class="slide light" id="slide-4" data-title="What's on the go">
+    <p class="eyebrow">What's on the go</p>
+    <h1 class="slide-title">Ten projects, every part of the day-to-day</h1>
+    <div class="filter-row" id="filterRow">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+      <button class="filter-btn" data-filter="in-progress">In Progress</button>
+      <button class="filter-btn" data-filter="not-started">Not Started</button>
+    </div>
+    <div id="projList"></div>
+  </section>
+
+  <!-- SLIDE 5 : INBOX MONITORING -->
+  <section class="slide light" id="slide-5" data-title="Inbox monitoring">
+    <p class="eyebrow">Live &amp; ready to roll out</p>
+    <h1 class="slide-title">Inbox monitoring, on autopilot</h1>
+    <p class="slide-sub">Two shared inboxes, watched around the clock.</p>
+    <div class="two-col">
+      <div class="inbox-card">
+        <div class="inbox-head">
+          <div class="icon-circle teal"><i data-lucide="mail"></i></div>
+          <div><h3>Service Management Inbox</h3><span>servicemanagement@clockworx.nz</span></div>
+        </div>
+        <ul>
+          <li>Claude Cowork checks the inbox at 5am, 9am and 1pm on weekdays</li>
+          <li>Reads each new email and pre-fills 13 fields for the SharePoint Issue Log</li>
+          <li>Power Automate notifies the assigned Team Leader once an issue is logged</li>
+          <li>Ann reviews the digest, corrects if needed, then logs to SharePoint</li>
+        </ul>
+        <button class="toggle-more" data-target="more1">Why it matters +</button>
+        <div class="more-detail" id="more1">No issue sits unseen. Every email gets a first pass within hours, not whenever someone happens to check the inbox.</div>
+      </div>
+      <div class="inbox-card">
+        <div class="inbox-head">
+          <div class="icon-circle teal"><i data-lucide="lightbulb"></i></div>
+          <div><h3>Bright Ideas Inbox</h3><span>brightideas@clockworx.nz</span></div>
+        </div>
+        <ul>
+          <li>Claude Cowork monitors the inbox for new ideas from the team</li>
+          <li>Power Automate notifies Ann whenever a new idea comes in</li>
+          <li>Nothing sits unread, every idea gets a timely first look</li>
+          <li>Feeds straight into the Bright Ideas Generation programme</li>
+        </ul>
+        <button class="toggle-more" data-target="more2">Why it matters +</button>
+        <div class="more-detail" id="more2">Every project on this deck started life as an email to this address. Small ideas get a fair hearing too.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 : BALANCE SHEET TRACKER -->
+  <section class="slide light" id="slide-6" data-title="Balance Sheet Tracker">
+    <p class="eyebrow">Completed</p>
+    <h1 class="slide-title">Balance Sheet Tracker</h1>
+    <p class="slide-sub">Xero figures, refreshed on demand, in Google Sheets.</p>
+    <div class="bst-grid">
+      <div>
+        <p style="font-size:14.5px; margin-bottom:1.1rem;">A custom Apps Script, connected to Xero's Developer API, pulls Balance Sheet account figures straight into a Google Sheet whenever someone clicks Refresh Report.</p>
+        <div class="step-flow" id="flowSteps">
+          <div class="flow-step"><div class="flow-num">1</div><p>Click Refresh Report from the custom menu</p></div>
+          <div class="flow-step"><div class="flow-num">2</div><p>Script checks for a tab for the current month, creates one from the Template if needed</p></div>
+          <div class="flow-step"><div class="flow-num">3</div><p>Pulls MC and MWS balances from Xero as at the end of the month</p></div>
+          <div class="flow-step"><div class="flow-num">4</div><p>Column C totals both automatically, ready to review</p></div>
+        </div>
+        <div class="flow-controls">
+          <button id="flowPrev">◀ Prev</button>
+          <button id="flowNext">Next ▶</button>
+          <button id="flowPlay">▶ Auto-play</button>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="icon-circle teal"><i data-lucide="rocket"></i></div>
+        <h3>Live rollout</h3>
+        <p>Ms My is implementing the tracker now, keeping client Balance Sheet positions current without waiting on manual pulls from Xero.</p>
+        <hr style="border:none; border-top:1px solid #3A4A6E; margin:1rem 0;">
+        <strong style="color:var(--teal); font-size:13.5px;">Good to know</strong>
+        <ul>
+          <li>Retainer utilisation shows 0 until the month-end journal is posted, that's expected, not an error.</li>
+          <li>Best refreshed once after month-end close, once all journals are finalised.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 : TRELLO -->
+  <section class="slide light" id="slide-7" data-title="Trello board">
+    <p class="eyebrow">Completed</p>
+    <h1 class="slide-title">Process Improvement Trello board</h1>
+    <p class="slide-sub">Cards move themselves once their checklist is complete.</p>
+    <div class="kanban" id="kanban"></div>
+    <p class="kanban-hint">When every checklist item on a card is complete, Trello moves it to the next status automatically and emails Ange a status update.</p>
+  </section>
+
+  <!-- SLIDE 8 : BANK & CREDIT CARD RECONCILIATION -->
+  <section class="slide light" id="slide-8" data-title="Bank & Credit Card Reconciliation">
+    <span class="badge in-progress">In Progress</span>
+    <p class="eyebrow">In progress</p>
+    <h1 class="slide-title">Bank &amp; Credit Card Reconciliation</h1>
+    <p class="slide-sub">Building toward full auto-reconciliation in Xero.</p>
+    <div class="bst-grid">
+      <div>
+        <p style="font-size:14.5px; margin-bottom:1.1rem;">The goal is to enable auto-reconciliation in Xero for every client, so matched transactions clear themselves and the team can focus on the exceptions.</p>
+        <div class="step-flow static-flow">
+          <div class="flow-step active"><div class="flow-num">1</div><p>Audit all client accounts to understand where reconciliation is breaking down</p></div>
+          <div class="flow-step active"><div class="flow-num">2</div><p>Build a standard bank rule library covering the transactions we see most often</p></div>
+          <div class="flow-step active"><div class="flow-num">3</div><p>Enable auto-apply in Dext for all clients once the team is confident in the rules</p></div>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="icon-circle teal"><i data-lucide="landmark"></i></div>
+        <h3>Future feature</h3>
+        <p>Once the rule library is solid, a Cowork automation will watch for unmatched items and notify the team directly, so nothing sits waiting in the reconciliation queue.</p>
+        <hr style="border:none; border-top:1px solid #3A4A6E; margin:1rem 0;">
+        <strong style="color:var(--teal); font-size:13.5px;">Why it matters</strong>
+        <ul>
+          <li>Less manual matching, more time on the accounts that actually need a person.</li>
+          <li>One standard rule library instead of ad hoc rules per client.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 : XBERT CURRENT -->
+  <section class="slide light" id="slide-9" data-title="XBert Dashboard">
+    <span class="badge in-progress">In Progress</span>
+    <p class="eyebrow">XBert Dashboard</p>
+    <h1 class="slide-title">One view, instead of client by client</h1>
+    <div class="flip-grid" id="flipGrid"></div>
+  </section>
+
+  <!-- SLIDE 10 : WHATS NEXT -->
+  <section class="slide light" id="slide-10" data-title="What's next">
+    <span class="badge in-progress">In Progress</span>
+    <p class="eyebrow">XBert Dashboard: what's next</p>
+    <h1 class="slide-title">Two additions currently in build</h1>
+    <div class="next-grid">
+      <div class="next-card">
+        <div class="icon-circle teal"><i data-lucide="calendar-days"></i></div>
+        <h3>Schedule of Works</h3>
+        <ul>
+          <li>Pulls scheduling details straight from SharePoint into the dashboard</li>
+          <li>One place to see what's scheduled, without switching systems</li>
+          <li>Keeps client work visible to team leaders in real time</li>
+        </ul>
+        <div class="prog-label"><span>Build progress</span><span>70%</span></div>
+        <div class="prog-track"><div class="prog-fill" data-pct="70"></div></div>
+      </div>
+      <div class="next-card">
+        <div class="icon-circle teal"><i data-lucide="trending-up"></i></div>
+        <h3>Budget vs Actual Hours</h3>
+        <ul>
+          <li>Adds pricing calculations alongside the scheduling data</li>
+          <li>Compares actual hours logged against budgeted hours per client</li>
+          <li>Surfaces where jobs are running over, early enough to act on it</li>
+        </ul>
+        <div class="prog-label"><span>Build progress</span><span>40%</span></div>
+        <div class="prog-track"><div class="prog-fill" data-pct="40"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11 : ON THE RADAR -->
+  <section class="slide light" id="slide-11" data-title="On the radar">
+    <p class="eyebrow">On the radar</p>
+    <h1 class="slide-title">Not started yet, but mapped out</h1>
+    <p class="slide-sub">Four more processes lined up for standardisation and automation.</p>
+    <div class="radar-grid" id="radarGrid"></div>
+  </section>
+
+  <!-- SLIDE 12 : IMPACT -->
+  <section class="slide dark" id="slide-12" data-title="Impact so far">
+    <p class="eyebrow">Impact so far</p>
+    <h1 class="slide-title">What this means for the way we work</h1>
+    <div class="stat-grid" id="statGrid">
+      <div class="stat-card"><div class="stat-num" data-target="2">0</div><p>shared inboxes monitored automatically, on weekdays</p></div>
+      <div class="stat-card"><div class="stat-num" data-target="3" data-suffix="x">0</div><p>daily automated review of Service Management, weekdays</p></div>
+      <div class="stat-card"><div class="stat-num" data-target="4">0</div><p>completed builds, ready for team-wide use or already live</p></div>
+      <div class="stat-card"><div class="stat-num" data-target="1">0</div><p>dashboard replacing manual, client-by-client XBert checks</p></div>
+    </div>
+    <p class="impact-quote">Consistent process, freeing up time for the judgement calls that actually need a person, so we're standardised and ready when it's time to roll out QA.</p>
+  </section>
+
+  <!-- SLIDE 13 : ROADMAP -->
+  <section class="slide light" id="slide-13" data-title="Roadmap">
+    <p class="eyebrow">Roadmap</p>
+    <h1 class="slide-title">Where each project goes from here</h1>
+    <div class="timeline" id="timeline"></div>
+    <div class="roadmap-detail" id="roadmapDetail"></div>
+  </section>
+
+  <!-- SLIDE 14 : CLOSING -->
+  <section class="slide dark" id="slide-14" data-title="Thank you">
+    <div class="hero-circle" style="width:300px;height:300px; top:-100px; left:-100px;"></div>
+    <div class="icon-circle teal"><i data-lucide="lightbulb"></i></div>
+    <h1 class="slide-title" style="margin-top:1rem;">Got a Bright Idea?</h1>
+    <p class="slide-sub" style="color:#D7DEE8; max-width:60ch;">Every one of these projects started as a process problem someone noticed. Send it in, big or small, and it'll get a look.</p>
+    <a class="cta-btn" href="mailto:brightideas@clockworx.nz?subject=Bright%20Idea">
+      <i data-lucide="send"></i> Email brightideas@clockworx.nz
+    </a>
+    <hr style="border:none; border-top:1px solid #3A4A6E; margin:2.2rem 0 1.4rem; width:100%;">
+    <h1 style="font-size:clamp(28px,3.8vw,42px); font-weight:800; margin:0 0 8px;">Thank you</h1>
+    <p style="color:#B9C4D9; margin:0;">Questions, ideas, or want a hand rolling one of these out to your team?</p>
+  </section>
+
+</div>
+
+<script>
+function refreshIcons(){ if(window.lucide){ try{ lucide.createIcons(); }catch(e){} } }
+refreshIcons();
+
+/* ---------------- SLIDE DATA ---------------- */
+const slides = [...document.querySelectorAll('.slide')];
+
+const agendaData = [
+  {icon:'target', title:'Why this matters', desc:'AI and process standardisation, and how they connect to QA', target:3},
+  {icon:'check-circle', title:'Live and ready to roll out', desc:'Two inbox monitoring workflows, ready for team-wide use', target:5},
+  {icon:'table', title:'Completed builds', desc:'Balance Sheet Tracker and the Trello Process Improvement board', target:6},
+  {icon:'landmark', title:'Bank & Credit Card Reconciliation', desc:'Building toward full auto-reconciliation in Xero', target:8},
+  {icon:'layout-dashboard', title:'In progress: XBert Dashboard', desc:"Current state and what's being added next", target:9},
+  {icon:'rocket', title:"What's next & how to get involved", desc:"Roadmap, what's on the radar, and the Bright Ideas programme", target:13},
+];
+const agendaList = document.getElementById('agendaList');
+agendaData.forEach((a,i)=>{
+  const row = document.createElement('div');
+  row.className='agenda-row';
+  row.innerHTML = `<span class="agenda-num">0${i+1}</span>
+    <div class="icon-circle teal" style="width:42px;height:42px;"><i data-lucide="${a.icon}" style="width:19px;height:19px;"></i></div>
+    <div class="agenda-txt"><h3>${a.title}</h3><p>${a.desc}</p></div>
+    <span class="agenda-arrow"><i data-lucide="arrow-right"></i></span>`;
+  row.addEventListener('click', ()=>goTo(a.target-1));
+  agendaList.appendChild(row);
+});
+
+const stepData = [
+  {icon:'layers', title:'Standardise (FBA)', desc:'Document and streamline how we work, process by process.', detail:'Foundation for everything else.'},
+  {icon:'bot', title:'Apply AI', desc:'Automate monitoring, drafting and routine analysis around each process.', detail:'This is where these five projects live.'},
+  {icon:'shield-check', title:'Roll out QA', desc:'ISO 9001 quality checks land on a consistent, documented foundation.', detail:'Can\'t happen without step 1.'},
+  {icon:'bar-chart-3', title:'Continuous improvement', desc:'Issues, RCA and Bright Ideas keep refining the standard.', detail:'The loop starts again.'},
+];
+const stepGrid = document.getElementById('stepGrid');
+stepData.forEach((s,i)=>{
+  const card = document.createElement('div');
+  card.className='step-card';
+  card.innerHTML = `<span class="step-num">${i+1}</span>
+    <div class="icon-circle" style="margin:0 auto;"><i data-lucide="${s.icon}"></i></div>
+    <h3>${s.title}</h3><p>${s.desc}</p>
+    <div class="step-detail">${s.detail}</div>`;
+  card.addEventListener('click', ()=>card.classList.toggle('open'));
+  stepGrid.appendChild(card);
+});
+
+const projData = [
+  {icon:'mail', title:'Service Management inbox monitoring', tool:'Claude + Power Automate', status:'completed'},
+  {icon:'lightbulb', title:'Bright Ideas inbox monitoring', tool:'Claude + Power Automate', status:'completed'},
+  {icon:'table', title:'Balance Sheet Tracker', tool:'Apps Script + Xero API', status:'completed'},
+  {icon:'kanban', title:'Process Improvement Trello board', tool:'Trello automations', status:'completed'},
+  {icon:'landmark', title:'Bank & Credit Card Reconciliation', tool:'Xero + Dext', status:'in-progress'},
+  {icon:'layout-dashboard', title:'XBert Dashboard', tool:'XBert MCP + custom build', status:'in-progress'},
+  {icon:'inbox', title:'Email management', tool:'Team & client inboxes', status:'not-started'},
+  {icon:'file-spreadsheet', title:'Month-end report', tool:'Xero + SharePoint Excel + Power Automate', status:'not-started'},
+  {icon:'user-plus', title:'Onboarding Process', tool:'Automation & workflow design', status:'not-started'},
+  {icon:'wallet', title:'Payroll Process', tool:'Cowork automation', status:'not-started'},
+];
+const statusLabels = {completed:'Completed', 'in-progress':'In Progress', 'not-started':'Not Started'};
+const statusColors = {completed:'#00A6A0', 'in-progress':'#F59E0B', 'not-started':'#6B7280'};
+const projList = document.getElementById('projList');
+projData.forEach(p=>{
+  const row = document.createElement('div');
+  row.className='proj-row';
+  row.dataset.status = p.status;
+  row.innerHTML = `<div class="icon-circle" style="width:42px;height:42px;"><i data-lucide="${p.icon}" style="width:19px;height:19px;"></i></div>
+    <div><h4>${p.title}</h4><p>${p.tool}</p></div>
+    <div class="status"><span class="status-pill ${p.status}" style="background-color:${statusColors[p.status]};">${statusLabels[p.status]}</span></div>`;
+  projList.appendChild(row);
+});
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.proj-row').forEach(r=>{
+      r.classList.toggle('hide', f!=='all' && r.dataset.status!==f);
+    });
+  });
+});
+
+/* toggle-more buttons */
+document.querySelectorAll('.toggle-more').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const t = document.getElementById(btn.dataset.target);
+    t.classList.toggle('open');
+    btn.textContent = t.classList.contains('open') ? 'Why it matters −' : 'Why it matters +';
+  });
+});
+
+/* flow steps */
+let flowIdx = 0;
+const flowSteps = [...document.querySelectorAll('.flow-step')];
+function renderFlow(){
+  flowSteps.forEach((s,i)=>s.classList.toggle('active', i===flowIdx));
+  document.getElementById('flowPrev').disabled = flowIdx===0;
+  document.getElementById('flowNext').disabled = flowIdx===flowSteps.length-1;
+}
+document.getElementById('flowPrev').addEventListener('click', ()=>{ flowIdx=Math.max(0,flowIdx-1); renderFlow(); });
+document.getElementById('flowNext').addEventListener('click', ()=>{ flowIdx=Math.min(flowSteps.length-1,flowIdx+1); renderFlow(); });
+let flowTimer=null;
+document.getElementById('flowPlay').addEventListener('click', (e)=>{
+  if(flowTimer){ clearInterval(flowTimer); flowTimer=null; e.target.textContent='▶ Auto-play'; return; }
+  e.target.textContent='⏸ Pause';
+  flowTimer=setInterval(()=>{
+    flowIdx = (flowIdx+1) % flowSteps.length;
+    renderFlow();
+  },1400);
+});
+renderFlow();
+
+/* kanban drag and drop */
+const kanbanData = {
+  'Pending':[{title:'Map onboarding steps'}],
+  'In Progress':[{title:'Draft SOP for GST'}],
+  'Ready for QA':[{title:'Review AP checklist'}],
+  'Documentation':[{title:'Write Bank Rec SOP'}],
+  'Implementation':[{title:'Roll out Payroll SOP',done:true}],
+};
+const kanban = document.getElementById('kanban');
+let cardId = 0;
+Object.entries(kanbanData).forEach(([lane,cards])=>{
+  const laneEl = document.createElement('div');
+  laneEl.className='lane';
+  laneEl.dataset.lane=lane;
+  laneEl.innerHTML = `<h4>${lane}</h4>`;
+  cards.forEach(c=>laneEl.appendChild(makeCard(c)));
+  kanban.appendChild(laneEl);
+  laneEl.addEventListener('dragover', e=>{ e.preventDefault(); laneEl.classList.add('dragover'); });
+  laneEl.addEventListener('dragleave', ()=> laneEl.classList.remove('dragover'));
+  laneEl.addEventListener('drop', e=>{
+    e.preventDefault(); laneEl.classList.remove('dragover');
+    const id = e.dataTransfer.getData('text/plain');
+    const card = document.getElementById(id);
+    if(card) laneEl.appendChild(card);
+  });
+});
+function makeCard(c){
+  const el = document.createElement('div');
+  el.className='kcard'+(c.done?' done':'');
+  el.id = 'kcard-'+(cardId++);
+  el.draggable = true;
+  el.innerHTML = `<div class="bar"></div><div class="bar2"></div>`;
+  el.title = c.title;
+  el.addEventListener('dragstart', e=>{ e.dataTransfer.setData('text/plain', el.id); });
+  return el;
+}
+
+/* flip cards */
+const flipData = [
+  {icon:'bar-chart-3', title:'Overview', desc:'Practice-wide summary tiles across all clients', why:'A single glance at how the whole practice is tracking.'},
+  {icon:'flag', title:'Clients & Alerts', desc:'Top priority alerts flagged across every client', why:'Spot what needs attention first, before digging into any one client.'},
+  {icon:'clipboard-check', title:'Review Exceptions', desc:'AI review pipeline exceptions, client by client', why:'Catch what automated review flagged before it becomes a bigger issue.'},
+  {icon:'settings', title:'Custom XBert Rules', desc:'Practice-wide rule table, easy to scan and manage', why:'One table instead of clicking into every client\'s rule set.'},
+  {icon:'gauge', title:'Data Quality', desc:"A health score for every client's Xero ledger, flagged critical, warning or good", why:'Flags ledger issues to fix, not a measure of team workload.'},
+  {icon:'clock', title:'Client Hours', desc:'Billable vs non-billable hours by client and process, pulled straight from XBert', why:'This will help us to determine the actual and budget hours for each client.'},
+  {icon:'calendar-days', title:'Schedule of Works', desc:"A live, read-only mirror of each client's Schedule of Works spreadsheet from SharePoint", why:"One source of truth for what's scheduled, no need to open SharePoint for every client."},
+];
+const flipGrid = document.getElementById('flipGrid');
+flipData.forEach(f=>{
+  const outer = document.createElement('div');
+  outer.className='flip-outer';
+  outer.innerHTML = `<div class="flip-inner">
+      <div class="flip-face flip-front">
+        <div class="icon-circle teal" style="width:38px;height:38px;"><i data-lucide="${f.icon}" style="width:17px;height:17px;"></i></div>
+        <h4>${f.title}</h4><p>${f.desc}</p>
+      </div>
+      <div class="flip-face flip-back">
+        <span>Why it matters</span>
+        <p style="margin-top:.5rem;">${f.why}</p>
+      </div>
+    </div>`;
+  outer.addEventListener('click', ()=>outer.classList.toggle('flipped'));
+  flipGrid.appendChild(outer);
+});
+
+/* on the radar */
+const radarData = [
+  {icon:'inbox', title:'Email management', desc:"Streamlining both the team's and client's inbox."},
+  {icon:'file-spreadsheet', title:'Month-end report', desc:'Helping the team gather reports from Xero by connecting Xero to a SharePoint Excel file, the same approach as the MadeCurious Balance Sheet Tracker, with reminders for the team via Power Automate.'},
+  {icon:'user-plus', title:'Onboarding Process', desc:'Improving the onboarding process, adding automation and workflows.'},
+  {icon:'wallet', title:'Payroll Process', desc:'Reviewing the process and bringing in automation through Cowork.'},
+];
+const radarGrid = document.getElementById('radarGrid');
+radarData.forEach(r=>{
+  const card = document.createElement('div');
+  card.className='radar-card';
+  card.innerHTML = `<span class="status-pill not-started">Not Started</span>
+    <div class="icon-circle" style="width:42px;height:42px;"><i data-lucide="${r.icon}" style="width:19px;height:19px;"></i></div>
+    <h3>${r.title}</h3><p>${r.desc}</p>`;
+  radarGrid.appendChild(card);
+});
+
+/* roadmap timeline */
+const roadmapData = [
+  {label:'Now', icon:'check-circle', title:'Roll out inboxes', desc:'Service Management & Bright Ideas monitoring, rolled out team-wide.'},
+  {label:'Now', icon:'table', title:'Support live tracker', desc:'Balance Sheet Tracker adoption, supporting Ms My as it beds in.'},
+  {label:'Now', icon:'landmark', title:'Bank & CC Reconciliation', desc:'Auditing client accounts and building the standard bank rule library.'},
+  {label:'Next', icon:'calendar-days', title:'Schedule of Works', desc:'SharePoint scheduling data added inside the XBert Dashboard.'},
+  {label:'Next', icon:'trending-up', title:'Budget vs Actual', desc:'Pricing calculations, actual vs budget hours, surfaced automatically.'},
+  {label:'Later', icon:'target', title:'Standardise, then QA', desc:'Email management, Month-end reporting, Onboarding and Payroll, then ISO 9001 QA rollout.'},
+];
+const timeline = document.getElementById('timeline');
+const roadmapDetail = document.getElementById('roadmapDetail');
+function renderRoadmapDetail(i){
+  const r = roadmapData[i];
+  roadmapDetail.innerHTML = `<div class="icon-circle teal"><i data-lucide="${r.icon}"></i></div>
+    <div><h3>${r.title}</h3><p>${r.desc}</p></div>`;
+  refreshIcons();
+}
+roadmapData.forEach((r,i)=>{
+  const node = document.createElement('div');
+  node.className='tnode'+(i===0?' active':'');
+  node.innerHTML = `<div class="tdot"></div><span class="tlabel">${r.label}</span>`;
+  node.addEventListener('click', ()=>{
+    document.querySelectorAll('.tnode').forEach(n=>n.classList.remove('active'));
+    node.classList.add('active');
+    renderRoadmapDetail(i);
+  });
+  timeline.appendChild(node);
+});
+renderRoadmapDetail(0);
+
+/* ---------------- SLIDE-BY-SLIDE NAVIGATION ---------------- */
+const navdots = document.getElementById('navdots');
+const progressEl = document.getElementById('progress');
+const slidecountEl = document.getElementById('slidecount');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+let current = 0;
+let statAnimated = false;
+let progAnimated = false;
+
+slides.forEach((s,i)=>{
+  const b = document.createElement('button');
+  b.title = s.dataset.title;
+  b.addEventListener('click', ()=>goTo(i));
+  navdots.appendChild(b);
+});
+
+function animateStats(){
+  if(statAnimated) return;
+  statAnimated = true;
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    const target = parseInt(el.dataset.target,10);
+    const suffix = el.dataset.suffix || '';
+    let cur = 0;
+    const step = Math.max(1, Math.round(target/20));
+    const timer = setInterval(()=>{
+      cur += step;
+      if(cur>=target){ cur=target; clearInterval(timer); }
+      el.textContent = cur+suffix;
+    },40);
+  });
+}
+function animateProgressBars(){
+  if(progAnimated) return;
+  progAnimated = true;
+  document.querySelectorAll('.prog-fill').forEach(f=> f.style.width = f.dataset.pct+'%');
+}
+
+function goTo(i){
+  i = Math.max(0, Math.min(slides.length-1, i));
+  slides[current].classList.remove('active');
+  current = i;
+  slides[current].classList.add('active');
+  slides[current].scrollTop = 0;
+  [...navdots.children].forEach((b,idx)=>b.classList.toggle('active', idx===current));
+  progressEl.style.width = ((current+1)/slides.length*100)+'%';
+  slidecountEl.textContent = (current+1)+' / '+slides.length;
+  slidecountEl.classList.toggle('on-dark', slides[current].classList.contains('dark'));
+  prevBtn.disabled = current===0;
+  nextBtn.disabled = current===slides.length-1;
+  if(slides[current].id==='slide-12') animateStats();
+  if(slides[current].id==='slide-10') animateProgressBars();
+  refreshIcons();
+}
+
+prevBtn.addEventListener('click', ()=>goTo(current-1));
+nextBtn.addEventListener('click', ()=>goTo(current+1));
+
+window.addEventListener('keydown', e=>{
+  if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){ e.preventDefault(); goTo(current+1); }
+  if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); goTo(current-1); }
+  if(e.key==='Home'){ goTo(0); }
+  if(e.key==='End'){ goTo(slides.length-1); }
+});
+
+/* basic touch swipe support */
+let touchStartX = 0;
+document.addEventListener('touchstart', e=>{ touchStartX = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e=>{
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if(Math.abs(dx) > 60){ dx < 0 ? goTo(current+1) : goTo(current-1); }
+}, {passive:true});
+
+/* mouse parallax on title slide */
+const circA = document.getElementById('circA');
+const circB = document.getElementById('circB');
+document.getElementById('slide-1').addEventListener('mousemove', e=>{
+  const x = (e.clientX/window.innerWidth - .5)*20;
+  const y = (e.clientY/window.innerHeight - .5)*20;
+  circA.style.transform = `translate(${x}px, ${y}px)`;
+  circB.style.transform = `translate(${-x*0.6}px, ${-y*0.6}px)`;
+});
+
+/* init */
+goTo(0);
+refreshIcons();
+</script>
+</body>
+</html>
